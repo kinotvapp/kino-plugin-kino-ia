@@ -1,0 +1,16 @@
+{
+  "id": "kino-ia",
+  "name": "IA de Kino",
+  "version": "1.0.0",
+  "apiVersion": 44,
+  "entry": "plugin.js",
+  "icon": "icon.png",
+  "author": "kinotvapp",
+  "homepage": "https://github.com/kinotvapp/kino-plugin-kino-ia",
+  "discoverable": false,
+  "categories": ["utilities"],
+  "color": "#E50914",
+  "hosts": ["api.kilo.ai"],
+  "capabilities": ["aiProvider"],
+  "description": "La IA que trae Kino: responde en Kinobot, «Para ti», las curiosidades y los plugins que usan IA, con modelos gratis de Kilo. No necesita cuenta."
+}
