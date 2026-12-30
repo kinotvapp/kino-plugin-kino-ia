@@ -228,6 +228,13 @@ test("the list is kept for six hours", async () => {
   assert.equal(catalogFetches(), 2);
 });
 
+test("a list saved with the clock ahead is fetched again", async () => {
+  await ask();
+  now -= HOUR;
+  await ask();
+  assert.equal(catalogFetches(), 2);
+});
+
 test("if refreshing the list fails the last one stays", async () => {
   await ask();
   for (const bad of [res(503), res(200, "{broken"), throws("network")]) {

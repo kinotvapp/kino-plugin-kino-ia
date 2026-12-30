@@ -138,7 +138,9 @@ function retryAfter(header) {
 async function catalog(deadline) {
   const last = load("catalog");
   const ids = Array.isArray(last.ids) ? last.ids : [];
-  if (ids.length && Date.now() - last.at < CATALOG_TTL_MS) return ids;
+  // A negative age is a list saved with the clock ahead: it would look fresh until the clock caught up.
+  const age = Date.now() - last.at;
+  if (ids.length && age >= 0 && age < CATALOG_TTL_MS) return ids;
   const timeoutMs = Math.min(FETCH_MS, deadline - Date.now());
   if (timeoutMs <= 0) return ids;
   try {
