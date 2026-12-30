@@ -8,9 +8,19 @@
   "author": "kinotvapp",
   "homepage": "https://github.com/kinotvapp/kino-plugin-kino-ia",
   "discoverable": false,
-  "categories": ["utilities"],
+  "categories": [
+    "utilities"
+  ],
   "color": "#E50914",
-  "hosts": ["api.kilo.ai"],
-  "capabilities": ["aiProvider"],
-  "description": "La IA que trae Kino: responde en Kinobot, «Para ti», las curiosidades y los plugins que usan IA, con modelos gratis de Kilo. No necesita cuenta."
+  "hosts": [
+    "api.kilo.ai"
+  ],
+  "capabilities": [
+    "aiProvider"
+  ],
+  "description": "La IA que trae Kino: responde en Kinobot, «Para ti», las curiosidades y los plugins que usan IA, con modelos gratis de Kilo. No necesita cuenta.",
+  "signature": {
+    "authorKey": "82b87b938e0a95b142467c815a8823cb54310a13a828c3c4c77b1eda43294ae6",
+    "value": "a5293fdc67d3d744c4458ab98b371d02dba767e58a65dcf571336e636a6655fca36b6e6976a93a1abc3dd6d1375971d1cd8eee305aafb76ef10e4bd957a3750d"
+  }
 }
