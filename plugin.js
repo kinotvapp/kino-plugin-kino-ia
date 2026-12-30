@@ -176,7 +176,7 @@ function bookTried(key, last) {
   if (!last?.model) return;
   book(key, last.model, (r) => {
     const undone = { ...r, e: Math.max(r.e - 1, 0) };
-    if (last.status === 429) return rateLimited(RATE_LIMIT_WAIT_MS)(undone);
+    if (last.status === 429) return rateLimited(Math.min(last.retryAfterMs ?? RATE_LIMIT_WAIT_MS, RATE_LIMIT_CAP_MS))(undone);
     return last.error === "empty" ? undone : failed(undone);
   });
 }

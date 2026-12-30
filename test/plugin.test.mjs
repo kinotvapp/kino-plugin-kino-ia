@@ -125,6 +125,14 @@ test("a 429 puts the model on hold for ten minutes without counting against it",
   assert.deepEqual(memory().a, { e: 0, f: 0, h: now + 10 * MIN });
 });
 
+test("a 429 with a Retry-After holds the model that long, one hour at most", async () => {
+  await ask();
+  await ask({ tried: [failed("a", { status: 429, retryAfterMs: 1000 })] });
+  assert.equal(memory().a.h, now + 1000);
+  await ask({ tried: [failed("b", { status: 429, retryAfterMs: 24 * HOUR })] });
+  assert.equal(memory().b.h, now + HOUR);
+});
+
 test("a 5xx waits five minutes", async () => {
   await ask({ tried: [failed("a")] });
   now += 4 * MIN;
