@@ -35,4 +35,5 @@ node --test
 
 ## Publishing
 
-Not signed yet: it has to be signed before it is published.
+Signed with the Kino author key: sign it again after any change to `plugin.js` or to the version. A copy also ships inside the app
+(Kino 1.2.0 and later).
